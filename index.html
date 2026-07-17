@@ -3,361 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>面積計算與視覺化工具 v5</title>
+    <title>苗床面積計算器 — 園藝規劃工具</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    
-    <style>
-        /* CSS 樣式 v5 (同 v4) */
-        html, body { overflow-x: hidden; }
-        body { background-color: #f4f7f6; color: #333; }
-        .input-section {
-            background-color: #ffffff;
-            border-radius: 10px;
-            padding: 24px;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-        .input-group-text { width: 70px; background-color: #f8f9fa; }
-        .preview-viewport {
-            height: 75vh; 
-            width: 100%;
-            background-color: #ffffff;
-            border: 2px solid #e9ecef;
-            border-radius: 10px;
-            padding: 20px; 
-            overflow: auto; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            position: relative;
-        }
-        .total-area-visual {
-            background-color: #e6f7ff;
-            border: 2px solid #91d5ff;
-            position: relative;
-            display: flex;
-            justify-content: flex-start;
-            align-items: flex-start;
-            transition: width 0.1s linear, height 0.1s linear;
-            overflow: visible; 
-            flex-shrink: 0; 
-        }
-        .item-area-visual {
-            background-color: rgba(255, 251, 230, 0.9);
-            border: 2px solid #ffe58f;
-            position: relative;
-            transition: width 0.1s linear, height 0.1s linear;
-            flex-shrink: 0; 
-            z-index: 10;
-        }
-        .dimension-label {
-            position: absolute;
-            background-color: rgba(255, 255, 255, 0.85);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-            white-space: nowrap;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            display: none; 
-            z-index: 20;
-            pointer-events: none;
-        }
-        .total-area-visual > .dimension-label { color: #0056b3; border: 1px solid #91d5ff; }
-        .item-area-visual > .dimension-label { color: #d97706; border: 1px solid #ffe58f; }
-        .dim-v {
-            top: 50%;
-            left: -5px;
-            transform: translateY(-50%) rotate(-90deg) translateY(100%);
-            transform-origin: left center;
-        }
-        .dim-h { bottom: 5px; left: 50%; transform: translateX(-50%); }
-        .final-result-box {
-            background-color: #e6f7ff;
-            border: 1px solid #b3e0ff;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-        }
-        .area-result-display {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 1.1rem;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid #e9ecef;
-        }
-        .scale-controls {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
 </head>
 <body>
 
-    <div class="container my-5">
-        <div class="text-center mb-4">
-            <h2>面積視覺化計算器 v5</h2>
-            <p class="lead text-muted">支援計算數量與反推長度</p>
-        </div>
+    <div class="container pb-4">
 
-        <div class="row g-4">
-            
+        <!-- ===== 頁首 ===== -->
+        <header class="site-header">
+            <p class="eyebrow">園藝規劃</p>
+            <h1 class="site-title">苗床面積計算器</h1>
+            <p class="site-tagline">量好苗床，算出要鋪多少木屑、草皮或踏石。方格紙上一格 10 公分，直接看得出實際大小。</p>
+            <hr class="header-rule">
+        </header>
+
+        <!-- ===== 主要內容 ===== -->
+        <main class="row g-4">
+
+            <!-- 左：輸入 -->
             <div class="col-lg-4">
-                
-                <div class="input-section">
-                    <h5><span class="badge bg-primary bg-opacity-10 text-primary-emphasis me-2">1</span> 總面積 (藍框)</h5>
-                    <div class="input-group my-3">
-                        <span class="input-group-text">長 (cm)</span>
-                        <input type="number" class="form-control" id="total-length" placeholder="0">
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <span class="step-mark" aria-hidden="true">1</span>
+                        <h2 class="panel-title">苗床尺寸 <span class="swatch swatch-bed" aria-hidden="true"></span></h2>
                     </div>
+
                     <div class="input-group mb-2">
-                        <span class="input-group-text">寬 (cm)</span>
-                        <input type="number" class="form-control" id="total-width" placeholder="0">
-                    </div>
-                    <div class="area-result-display">
-                        <span>總面積:</span>
-                        <strong id="total-area-result" class="text-primary fs-5">0</strong>
-                    </div>
-                </div>
-
-                <div class="input-section">
-                    <h5><span class="badge bg-warning bg-opacity-25 text-warning-emphasis me-2">2</span> 鋪墊物品 (黃框)</h5>
-                    
-                    <div class="form-check form-switch mb-3">
-                        <input class="form-check-input" type="checkbox" role="switch" id="auto-calc-length-switch">
-                        <label class="form-check-label" for="auto-calc-length-switch">自動計算所需長度 (填滿總面積)</label>
-                    </div>
-
-                    <div class="input-group mb-3">
                         <span class="input-group-text">長 (cm)</span>
-                        <span class="w-75" id="item-length-wrapper"> <input type="number" class="form-control" id="item-length" placeholder="0">
+                        <input type="number" class="form-control" id="bed-length" placeholder="0" min="0" inputmode="decimal">
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text">寬 (cm)</span>
+                        <input type="number" class="form-control" id="bed-width" placeholder="0" min="0" inputmode="decimal">
+                    </div>
+
+                    <div class="readout">
+                        <span>苗床面積</span>
+                        <output id="bed-area" for="bed-length bed-width">0 cm²</output>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <span class="step-mark" aria-hidden="true">2</span>
+                        <h2 class="panel-title">鋪設材料 <span class="swatch swatch-tile" aria-hidden="true"></span></h2>
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="auto-length-switch">
+                        <label class="form-check-label" for="auto-length-switch">自動算出鋪滿苗床所需的長度</label>
+                    </div>
+
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">長 (cm)</span>
+                        <span class="flex-fill" id="tile-length-wrapper">
+                            <input type="number" class="form-control rounded-start-0" id="tile-length" placeholder="0" min="0" inputmode="decimal">
                         </span>
                     </div>
-                    
-                    <div class="input-group mb-2">
+                    <div class="input-group">
                         <span class="input-group-text">寬 (cm)</span>
-                        <input type="number" class="form-control" id="item-width" placeholder="0">
+                        <input type="number" class="form-control" id="tile-width" placeholder="0" min="0" inputmode="decimal">
                     </div>
-                    
-                    <div class="area-result-display">
-                        <span>物品面積:</span>
-                        <strong id="item-area-result" class="text-danger fs-5">0</strong>
+
+                    <div class="readout is-tile">
+                        <span>材料面積</span>
+                        <output id="tile-area" for="tile-length tile-width">0 cm²</output>
                     </div>
-                </div>
-                
-                <div class="final-result-box">
-                    <h5 class="text-primary-emphasis" id="fit-result-title">理論可鋪墊數量</h5>
-                    <p class="fs-1 fw-bold mb-0 text-primary-emphasis"><strong id="fit-result">0</strong></p>
-                </div>
+                </section>
+
+                <section class="harvest">
+                    <p class="harvest-label" id="fit-label">理論可鋪片數</p>
+                    <p class="harvest-value">
+                        <output id="fit-count">0</output><span class="harvest-unit" id="fit-unit">片</span>
+                    </p>
+                </section>
 
             </div>
 
+            <!-- 右：規劃圖 -->
             <div class="col-lg-8">
-                
-                <div class="scale-controls">
-                    <span class="text-muted small">比例尺:</span>
-                    <strong id="scale-display" class="text-primary">2 px = 1 cm</strong>
-                    <button class="btn btn-outline-secondary btn-sm" id="zoom-out" title="縮小">
-                        <i class="bi bi-zoom-out"></i>
-                    </button>
-                    <button class="btn btn-outline-secondary btn-sm" id="zoom-in" title="放大">
-                        <i class="bi bi-zoom-in"></i>
-                    </button>
+
+                <div class="plot-bar">
+                    <div class="legend">
+                        <span><i class="key-bed" aria-hidden="true"></i>苗床</span>
+                        <span><i class="key-tile" aria-hidden="true"></i>鋪設材料</span>
+                    </div>
+                    <div class="zoom-group">
+                        <span class="scale-readout" id="scale-readout">1 格 = 10 cm ・ 2.00 px/cm</span>
+                        <button type="button" class="btn btn-garden btn-sm" id="zoom-out" aria-label="縮小">
+                            <i class="bi bi-dash-lg" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="btn btn-garden btn-sm" id="zoom-in" aria-label="放大">
+                            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
-                
-                <div class="preview-viewport" id="preview-viewport">
-                    <div class="total-area-visual" id="total-area-visual">
-                        <span class="dimension-label dim-v" id="total-dim-v"></span>
-                        <span class="dimension-label dim-h" id="total-dim-h"></span>
-                        
-                        <div class="item-area-visual" id="item-area-visual">
-                            <span class="dimension-label dim-v" id="item-dim-v"></span>
-                            <span class="dimension-label dim-h" id="item-dim-h"></span>
+
+                <div class="plot-canvas" id="plot-canvas">
+                    <div class="plot-surface" id="plot-surface">
+                        <div class="bed" id="bed">
+                            <span class="dim dim-v" id="bed-dim-v"></span>
+                            <span class="dim dim-h" id="bed-dim-h"></span>
+
+                            <div class="tile" id="tile">
+                                <span class="dim dim-v" id="tile-dim-v"></span>
+                                <span class="dim dim-h" id="tile-dim-h"></span>
+                            </div>
                         </div>
                     </div>
+
+                    <div class="plot-empty">
+                        <i class="bi bi-flower1" aria-hidden="true"></i>
+                        <p class="mb-0">輸入尺寸，苗床就會長在方格紙上</p>
+                    </div>
                 </div>
+
             </div>
 
-        </div>
+        </main>
+
+        <!-- ===== 頁尾 ===== -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="social-links">
+                    <a href="https://x.com/chieh0666" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+                        <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.instagram.com/chieh0666/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://medium.com/@chieh0666" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">
+                        <i class="bi bi-medium" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <p class="footer-note">播種前先量一次，省下一趟園藝行。</p>
+            </div>
+        </footer>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        // JavaScript 程式碼 (v5)
-        document.addEventListener('DOMContentLoaded', () => {
-
-            let currentScale = 2; // 預設 1 cm = 2 px
-
-            // 1. DOM 元素
-            const totalLengthInput = document.getElementById('total-length');
-            const totalWidthInput = document.getElementById('total-width');
-            const itemLengthInput = document.getElementById('item-length');
-            const itemWidthInput = document.getElementById('item-width');
-
-            const totalAreaResult = document.getElementById('total-area-result');
-            const itemAreaResult = document.getElementById('item-area-result');
-            const fitResult = document.getElementById('fit-result');
-            
-            // 【修改】新增 UI 元素
-            const autoCalcSwitch = document.getElementById('auto-calc-length-switch');
-            const itemLengthWrapper = document.getElementById('item-length-wrapper');
-            const fitResultTitle = document.getElementById('fit-result-title');
-            
-            // 【修改】初始化 Tooltip
-            const itemLengthTooltip = new bootstrap.Tooltip(itemLengthWrapper, {
-                title: '此模式下，長度為自動計算所得',
-                trigger: 'hover',
-                placement: 'top'
-            });
-            itemLengthTooltip.disable(); // 預設禁用
-
-            // 視覺化元素
-            const totalVisual = document.getElementById('total-area-visual');
-            const itemVisual = document.getElementById('item-area-visual');
-            const totalDimV = document.getElementById('total-dim-v');
-            const totalDimH = document.getElementById('total-dim-h');
-            const itemDimV = document.getElementById('item-dim-v');
-            const itemDimH = document.getElementById('item-dim-h');
-            
-            // 縮放按鈕
-            const zoomInBtn = document.getElementById('zoom-in');
-            const zoomOutBtn = document.getElementById('zoom-out');
-            const scaleDisplay = document.getElementById('scale-display');
-
-            
-            // 2. 計算與繪圖主函數 (【修改】)
-            function calculateAndDraw() {
-                
-                // 1. 獲取總面積輸入值
-                const totalLength = parseFloat(totalLengthInput.value) || 0;
-                const totalWidth = parseFloat(totalWidthInput.value) || 0;
-                const totalArea = totalLength * totalWidth;
-                
-                // 2. 獲取物品寬度
-                const itemWidth = parseFloat(itemWidthInput.value) || 0;
-                
-                // 3. 獲取物品長度 (根據模式)
-                const isAutoCalcMode = autoCalcSwitch.checked;
-                let itemLength = 0;
-                let fitCount = 0;
-
-                if (isAutoCalcMode) {
-                    // 【模式 B: 自動計算長度】
-                    if (totalArea > 0 && itemWidth > 0) {
-                        itemLength = totalArea / itemWidth; // 核心公式
-                        itemLengthInput.value = itemLength.toFixed(2); // 顯示結果 (保留2位小數)
-                        fitCount = 1; // 剛好鋪滿 1 個
-                    } else {
-                        itemLengthInput.value = ''; // 清空
-                    }
-                    fitResultTitle.textContent = "計算結果"; // 更新標題
-                } else {
-                    // 【模式 A: 手動輸入長度】
-                    itemLength = parseFloat(itemLengthInput.value) || 0;
-                    if (totalArea > 0 && (itemLength * itemWidth) > 0) {
-                        fitCount = Math.floor(totalArea / (itemLength * itemWidth));
-                    }
-                    fitResultTitle.textContent = "理論可鋪墊數量"; // 恢復標題
-                }
-                
-                // 4. 計算物品面積 (使用最終的 itemLength)
-                const itemArea = itemLength * itemWidth;
-                
-                // 5. 更新文字結果
-                totalAreaResult.textContent = totalArea.toLocaleString() + ' cm²';
-                itemAreaResult.textContent = itemArea.toLocaleString(undefined, {maximumFractionDigits: 2}) + ' cm²'; // 允許小數
-                fitResult.textContent = fitCount.toLocaleString();
-
-                // 6. 繪製輪廓 (使用固定比例尺)
-                const scale = currentScale; 
-                
-                const visualTotalWidth = totalLength * scale;
-                const visualTotalHeight = totalWidth * scale;
-                const visualItemWidth = itemLength * scale;
-                const visualItemHeight = itemWidth * scale;
-
-                // 總面積
-                totalVisual.style.width = visualTotalWidth + 'px';
-                totalVisual.style.height = visualTotalHeight + 'px';
-
-                // 物品面積 (允許超出)
-                itemVisual.style.width = visualItemWidth + 'px';
-                itemVisual.style.height = visualItemHeight + 'px';
-                
-                // 7. 更新尺寸標籤
-                totalDimH.textContent = totalLength + ' cm';
-                totalDimV.textContent = totalWidth + ' cm';
-                
-                // 物品標籤顯示計算後的值
-                itemDimH.textContent = itemLength > 0 ? itemLength.toFixed(2) + ' cm' : '0 cm';
-                itemDimV.textContent = itemWidth + ' cm';
-                
-                // 標籤顯示邏輯 (大於 50px 才顯示)
-                totalDimH.style.display = (visualTotalWidth > 50) ? 'block' : 'none';
-                totalDimV.style.display = (visualTotalHeight > 50) ? 'block' : 'none';
-                itemDimH.style.display = (visualItemWidth > 50) ? 'block' : 'none';
-                itemDimV.style.display = (visualItemHeight > 50) ? 'block' : 'none';
-                
-                // 更新比例尺
-                scaleDisplay.textContent = `${scale.toFixed(1)} px = 1 cm`;
-            }
-            
-            // 3. 縮放功能
-            function zoomIn() {
-                currentScale += 0.5;
-                calculateAndDraw();
-            }
-            
-            function zoomOut() {
-                if (currentScale > 0.5) { 
-                    currentScale -= 0.5;
-                    calculateAndDraw();
-                }
-            }
-            
-            // 4. 【修改】綁定開關切換事件
-            autoCalcSwitch.addEventListener('change', () => {
-                if (autoCalcSwitch.checked) {
-                    // 進入自動模式
-                    itemLengthInput.readOnly = true;
-                    itemLengthInput.classList.add('bg-light', 'text-muted'); // 視覺上像唯讀
-                    itemLengthTooltip.enable(); // 啟用提示
-                } else {
-                    // 恢復手動模式
-                    itemLengthInput.readOnly = false;
-                    itemLengthInput.classList.remove('bg-light', 'text-muted');
-                    itemLengthTooltip.disable(); // 禁用提示
-                    itemLengthInput.value = ''; // 清空計算值
-                }
-                // 無論切換哪種模式，都立即重算
-                calculateAndDraw();
-            });
-
-            // 5. 綁定所有輸入框的監聽
-            const inputs = document.querySelectorAll('input[type="number"]');
-            inputs.forEach(input => {
-                // 我們不希望在 'item-length' 唯讀時，它的 input 事件還觸發重算
-                input.addEventListener('input', (e) => {
-                    if (e.target.id === 'item-length' && autoCalcSwitch.checked) {
-                        return; // 如果是自動模式，忽略 'item-length' 的輸入事件
-                    }
-                    calculateAndDraw();
-                });
-            });
-            
-            // 綁定縮放按鈕
-            zoomInBtn.addEventListener('click', zoomIn);
-            zoomOutBtn.addEventListener('click', zoomOut);
-            
-            // 初始化
-            calculateAndDraw();
-        });
-    </script>
+    <script src="script.js"></script>
 
 </body>
 </html>
