@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>苗床面積計算器 — 園藝規劃工具</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E4635'/%3E%3Cpath d='M9 22c0-7 5-13 14-13 0 8-5 13-12 13-1 0-1.5-.2-2 0z' fill='%238FAF7E'/%3E%3Cpath d='M9 23c3-4 7-7 12-10' stroke='%232E4635' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +22,7 @@
         <header class="site-header">
             <p class="eyebrow">園藝規劃</p>
             <h1 class="site-title">苗床面積計算器</h1>
-            <p class="site-tagline">量好苗床，算出要鋪多少木屑、草皮或踏石。方格紙上一格 10 公分，直接看得出實際大小。</p>
+            <p class="site-tagline">量好苗床，算出要鋪多少木屑、草皮或踏石。方格紙直接呈現實際比例大小。</p>
             <hr class="header-rule">
         </header>
 
@@ -35,20 +36,26 @@
                     <div class="panel-head">
                         <span class="step-mark" aria-hidden="true">1</span>
                         <h2 class="panel-title">苗床尺寸 <span class="swatch swatch-bed" aria-hidden="true"></span></h2>
+                        <button type="button" class="btn btn-reset ms-auto" id="reset-all" title="清空所有數值">
+                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> 清空
+                        </button>
                     </div>
 
                     <div class="input-group mb-2">
                         <span class="input-group-text">長 (cm)</span>
-                        <input type="number" class="form-control" id="bed-length" placeholder="0" min="0" inputmode="decimal">
+                        <input type="number" class="form-control" id="bed-length" placeholder="0" min="0" step="any" inputmode="decimal">
                     </div>
                     <div class="input-group">
                         <span class="input-group-text">寬 (cm)</span>
-                        <input type="number" class="form-control" id="bed-width" placeholder="0" min="0" inputmode="decimal">
+                        <input type="number" class="form-control" id="bed-width" placeholder="0" min="0" step="any" inputmode="decimal">
                     </div>
 
                     <div class="readout">
                         <span>苗床面積</span>
-                        <output id="bed-area" for="bed-length bed-width">0 cm²</output>
+                        <div class="readout-values">
+                            <output id="bed-area" for="bed-length bed-width">0 cm²</output>
+                            <small class="readout-sub" id="bed-area-sub"></small>
+                        </div>
                     </div>
                 </section>
 
@@ -65,26 +72,49 @@
 
                     <div class="input-group mb-2">
                         <span class="input-group-text">長 (cm)</span>
-                        <span class="flex-fill" id="tile-length-wrapper">
-                            <input type="number" class="form-control rounded-start-0" id="tile-length" placeholder="0" min="0" inputmode="decimal">
-                        </span>
+                        <input type="number" class="form-control" id="tile-length" placeholder="0" min="0" step="any" inputmode="decimal" aria-describedby="auto-length-hint">
                     </div>
+                    <p class="auto-hint" id="auto-length-hint" hidden>
+                        <i class="bi bi-info-circle" aria-hidden="true"></i> 自動模式下，長度由「苗床面積 ÷ 材料寬度」算出
+                    </p>
                     <div class="input-group">
                         <span class="input-group-text">寬 (cm)</span>
-                        <input type="number" class="form-control" id="tile-width" placeholder="0" min="0" inputmode="decimal">
+                        <input type="number" class="form-control" id="tile-width" placeholder="0" min="0" step="any" inputmode="decimal">
                     </div>
 
                     <div class="readout is-tile">
                         <span>材料面積</span>
-                        <output id="tile-area" for="tile-length tile-width">0 cm²</output>
+                        <div class="readout-values">
+                            <output id="tile-area" for="tile-length tile-width">0 cm²</output>
+                            <small class="readout-sub" id="tile-area-sub"></small>
+                        </div>
                     </div>
                 </section>
 
                 <section class="harvest">
-                    <p class="harvest-label" id="fit-label">理論可鋪片數</p>
+                    <p class="harvest-label" id="fit-label">整塊可排片數（不裁切）</p>
                     <p class="harvest-value">
                         <output id="fit-count">0</output><span class="harvest-unit" id="fit-unit">片</span>
                     </p>
+                    <p class="harvest-detail" id="fit-detail"></p>
+
+                    <div class="harvest-rotate" id="rotate-tip" hidden>
+                        <span id="rotate-tip-text"></span>
+                        <button type="button" class="btn btn-rotate" id="swap-tile-btn">
+                            <i class="bi bi-arrow-repeat" aria-hidden="true"></i> 轉向 90°
+                        </button>
+                    </div>
+
+                    <div class="harvest-meta" id="harvest-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">鋪滿至少需購</span>
+                            <output class="meta-value" id="cover-count">0 片</output>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">面積理論比</span>
+                            <output class="meta-value" id="ratio-count">0 片</output>
+                        </div>
+                    </div>
                 </section>
 
             </div>
@@ -99,10 +129,13 @@
                     </div>
                     <div class="zoom-group">
                         <span class="scale-readout" id="scale-readout">1 格 = 10 cm ・ 2.00 px/cm</span>
-                        <button type="button" class="btn btn-garden btn-sm" id="zoom-out" aria-label="縮小">
+                        <button type="button" class="btn btn-garden btn-sm" id="zoom-fit" aria-label="符合畫面" title="自動縮放符合畫面">
+                            <i class="bi bi-aspect-ratio" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="btn btn-garden btn-sm" id="zoom-out" aria-label="縮小" title="縮小">
                             <i class="bi bi-dash-lg" aria-hidden="true"></i>
                         </button>
-                        <button type="button" class="btn btn-garden btn-sm" id="zoom-in" aria-label="放大">
+                        <button type="button" class="btn btn-garden btn-sm" id="zoom-in" aria-label="放大" title="放大">
                             <i class="bi bi-plus-lg" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -110,11 +143,15 @@
 
                 <div class="plot-canvas" id="plot-canvas">
                     <div class="plot-surface" id="plot-surface">
-                        <div class="bed" id="bed">
-                            <span class="dim dim-v" id="bed-dim-v"></span>
-                            <span class="dim dim-h" id="bed-dim-h"></span>
+                        <div class="plot-stage" id="plot-stage">
+                            <div class="bed" id="bed" hidden>
+                                <span class="dim dim-v" id="bed-dim-v"></span>
+                                <span class="dim dim-h" id="bed-dim-h"></span>
+                            </div>
 
-                            <div class="tile" id="tile">
+                            <div class="tile-grid" id="tile-grid" hidden aria-hidden="true"></div>
+
+                            <div class="tile" id="tile" hidden>
                                 <span class="dim dim-v" id="tile-dim-v"></span>
                                 <span class="dim dim-h" id="tile-dim-h"></span>
                             </div>

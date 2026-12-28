@@ -105,7 +105,7 @@ a:hover { color: var(--leaf-deep); }
 
 .panel-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.75rem;
     margin-bottom: 1.25rem;
 }
@@ -137,6 +137,23 @@ a:hover { color: var(--leaf-deep); }
 .swatch-bed  { background: var(--leaf); }
 .swatch-tile { background: var(--terracotta); }
 
+.btn-reset {
+    font-size: 0.78rem;
+    padding: 0.2rem 0.55rem;
+    color: var(--soil-muted);
+    background-color: transparent;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.btn-reset:hover {
+    color: var(--leaf-deep);
+    background-color: var(--sage-pale);
+    border-color: var(--moss);
+}
+
 /* ---------- 表單 ---------- */
 .input-group-text {
     width: 82px;
@@ -164,6 +181,16 @@ a:hover { color: var(--leaf-deep); }
     color: var(--terracotta);
 }
 
+.auto-hint {
+    margin: -0.15rem 0 0.65rem;
+    font-size: 0.78rem;
+    color: var(--terracotta);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.auto-hint[hidden] { display: none; }
+
 .form-check-input:checked {
     background-color: var(--leaf);
     border-color: var(--leaf);
@@ -179,20 +206,34 @@ a:hover { color: var(--leaf-deep); }
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 0.75rem;
     margin-top: 1.25rem;
     padding-top: 1rem;
     border-top: 1px dashed var(--line);
     font-size: 0.9rem;
     color: var(--soil-muted);
 }
+.readout-values {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
 .readout output {
     font-family: var(--display);
     font-variation-settings: "opsz" 32, "SOFT" 60;
     font-size: 1.35rem;
     font-weight: 600;
+    line-height: 1.2;
     color: var(--leaf-deep);
 }
 .readout.is-tile output { color: var(--terracotta); }
+.readout-sub {
+    font-size: 0.78rem;
+    color: var(--soil-muted);
+    margin-top: 0.15rem;
+}
+.readout-sub:empty { display: none; }
 
 /* ---------- 最終結果 ---------- */
 .harvest {
@@ -204,7 +245,7 @@ a:hover { color: var(--leaf-deep); }
 }
 .harvest-label {
     font-size: 0.75rem;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--moss);
     margin-bottom: 0.35rem;
@@ -212,13 +253,78 @@ a:hover { color: var(--leaf-deep); }
 .harvest-value {
     font-family: var(--display);
     font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
-    font-size: 3.5rem;
+    font-size: 3.25rem;
     font-weight: 700;
     line-height: 1;
     color: var(--paper);
     margin-bottom: 0;
 }
 .harvest-unit { font-size: 1rem; color: var(--moss); margin-left: 0.25rem; }
+
+.harvest-detail {
+    font-size: 0.82rem;
+    color: var(--sage-pale);
+    margin: 0.6rem 0 0;
+    opacity: 0.9;
+}
+.harvest-detail:empty { display: none; }
+
+.harvest-rotate {
+    margin-top: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    background-color: rgba(232, 176, 60, 0.14);
+    border: 1px solid rgba(232, 176, 60, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--sun);
+    text-align: left;
+}
+.harvest-rotate[hidden] { display: none; }
+
+.btn-rotate {
+    flex-shrink: 0;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    border-radius: 6px;
+    background-color: var(--sun);
+    border: 0;
+    color: var(--leaf-deep);
+}
+.btn-rotate:hover {
+    background-color: #f0be52;
+    color: var(--leaf-deep);
+}
+
+.harvest-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(220, 231, 210, 0.25);
+}
+.harvest-meta[hidden] { display: none; }
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+.meta-label {
+    font-size: 0.72rem;
+    color: var(--moss);
+}
+.meta-value {
+    font-family: var(--display);
+    font-variation-settings: "opsz" 24, "SOFT" 60;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--paper);
+}
 
 /* ---------- 規劃圖工具列 ---------- */
 .plot-bar {
@@ -246,7 +352,7 @@ a:hover { color: var(--leaf-deep); }
 .legend .key-bed  { background: rgba(79, 122, 74, 0.16); border: 2px solid var(--leaf); }
 .legend .key-tile { background: rgba(193, 102, 63, 0.18); border: 2px solid var(--terracotta); }
 
-.zoom-group { display: flex; align-items: center; gap: 0.6rem; }
+.zoom-group { display: flex; align-items: center; gap: 0.5rem; }
 .scale-readout {
     font-family: var(--display);
     font-variation-settings: "opsz" 14;
@@ -264,6 +370,10 @@ a:hover { color: var(--leaf-deep); }
     --bs-btn-active-bg: var(--leaf-deep);
     --bs-btn-active-border-color: var(--leaf-deep);
     --bs-btn-active-color: #fff;
+    --bs-btn-disabled-color: var(--soil-muted);
+    --bs-btn-disabled-bg: var(--paper);
+    --bs-btn-disabled-border-color: var(--line);
+    --bs-btn-disabled-opacity: 0.45;
     border-radius: 8px;
 }
 
@@ -278,14 +388,15 @@ a:hover { color: var(--leaf-deep); }
     position: relative;
 }
 
-/* 方格紙本身就是比例尺：細線 10 cm、粗線 50 cm */
+/* 方格紙本身就是比例尺：隨縮放自動調整細線與粗線間距 */
 .plot-surface {
-    --px-per-cm: 2;
+    --grid-minor-px: 20px;
+    --grid-major-px: 100px;
     width: max-content;
     height: max-content;
     min-width: 100%;
     min-height: 100%;
-    padding: 28px;
+    padding: 28px 88px 48px 28px;
     box-sizing: border-box;
     background-image:
         linear-gradient(var(--grid-minor) 1px, transparent 1px),
@@ -293,35 +404,72 @@ a:hover { color: var(--leaf-deep); }
         linear-gradient(var(--grid-major) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
     background-size:
-        100% calc(var(--px-per-cm) * 10px),
-        calc(var(--px-per-cm) * 10px) 100%,
-        100% calc(var(--px-per-cm) * 50px),
-        calc(var(--px-per-cm) * 50px) 100%;
+        100% var(--grid-minor-px),
+        var(--grid-minor-px) 100%,
+        100% var(--grid-major-px),
+        var(--grid-major-px) 100%;
     background-position: 28px 28px;
+}
+
+/* 同原點繪圖容器，避免苗床邊框造成材料 2px 偏移 */
+.plot-stage {
+    position: relative;
 }
 
 /* 苗床 */
 .bed {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     background-color: rgba(79, 122, 74, 0.14);
     border: 2px solid var(--leaf);
     border-radius: 3px;
-    flex-shrink: 0;
+    z-index: 5;
     transition: width 0.1s linear, height 0.1s linear;
 }
 
-/* 鋪設材料 */
+/* 整塊排列格線預覽（手動模式） */
+.tile-grid {
+    --tile-w: 0px;
+    --tile-h: 0px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 8;
+    pointer-events: none;
+    background-color: rgba(193, 102, 63, 0.08);
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent calc(var(--tile-w) - 1px),
+            rgba(193, 102, 63, 0.45) calc(var(--tile-w) - 1px),
+            rgba(193, 102, 63, 0.45) var(--tile-w)
+        ),
+        repeating-linear-gradient(
+            180deg,
+            transparent 0,
+            transparent calc(var(--tile-h) - 1px),
+            rgba(193, 102, 63, 0.45) calc(var(--tile-h) - 1px),
+            rgba(193, 102, 63, 0.45) var(--tile-h)
+        );
+    border-right: 1px dashed rgba(193, 102, 63, 0.65);
+    border-bottom: 1px dashed rgba(193, 102, 63, 0.65);
+}
+
+/* 鋪設材料（單片示範） */
 .tile {
-    position: relative;
-    background-color: rgba(193, 102, 63, 0.2);
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(193, 102, 63, 0.22);
     border: 2px solid var(--terracotta);
     border-radius: 2px;
-    flex-shrink: 0;
-    z-index: 10;
+    z-index: 12;
     transition: width 0.1s linear, height 0.1s linear;
 }
 
-/* 尺寸標籤 */
+/* 尺寸標籤：苗床放外側、材料放內側，確保互不重疊 */
 .dim {
     position: absolute;
     display: none;
@@ -330,22 +478,39 @@ a:hover { color: var(--leaf-deep); }
     white-space: nowrap;
     padding: 1px 6px;
     border-radius: 4px;
-    background-color: rgba(255, 255, 255, 0.92);
+    background-color: rgba(255, 255, 255, 0.94);
     font-family: var(--display);
     font-variation-settings: "opsz" 14;
     font-size: 0.72rem;
     font-weight: 600;
+    line-height: 1.35;
 }
 .bed  > .dim { color: var(--leaf-deep); border: 1px solid var(--moss); }
 .tile > .dim { color: var(--terracotta); border: 1px solid var(--terracotta); }
 
-.dim-v {
-    top: 50%;
-    left: -5px;
-    transform: translateY(-50%) rotate(-90deg) translateY(100%);
-    transform-origin: left center;
+.bed > .dim-h {
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
 }
-.dim-h { bottom: 5px; left: 50%; transform: translateX(-50%); }
+.bed > .dim-v {
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.tile > .dim-h {
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.tile > .dim-v {
+    top: 50%;
+    left: 5px;
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+    padding: 6px 1px;
+}
 
 /* 空狀態 */
 .plot-empty {
