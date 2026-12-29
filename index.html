@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -18,11 +18,22 @@
 
     <div class="container pb-4">
 
+        <!-- ===== 語系切換 ===== -->
+        <div class="top-bar">
+            <div class="lang-switch" role="group" aria-label="語言切換 / Language">
+                <i class="bi bi-translate lang-icon" aria-hidden="true"></i>
+                <button type="button" class="lang-btn" data-lang="zh-TW" aria-pressed="true">中文</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+                <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+                <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+            </div>
+        </div>
+
         <!-- ===== 頁首 ===== -->
         <header class="site-header">
-            <p class="eyebrow">園藝規劃</p>
-            <h1 class="site-title">苗床面積計算器</h1>
-            <p class="site-tagline">量好苗床，算出要鋪多少木屑、草皮或踏石。方格紙直接呈現實際比例大小。</p>
+            <p class="eyebrow" data-i18n="eyebrow">園藝規劃</p>
+            <h1 class="site-title" data-i18n="siteTitle">苗床面積計算器</h1>
+            <p class="site-tagline" data-i18n="siteTagline">量好苗床，算出要鋪多少木屑、草皮或踏石。方格紙直接呈現實際比例大小。</p>
             <hr class="header-rule">
         </header>
 
@@ -35,23 +46,24 @@
                 <section class="panel">
                     <div class="panel-head">
                         <span class="step-mark" aria-hidden="true">1</span>
-                        <h2 class="panel-title">苗床尺寸 <span class="swatch swatch-bed" aria-hidden="true"></span></h2>
+                        <h2 class="panel-title"><span data-i18n="bedPanelTitle">苗床尺寸</span> <span class="swatch swatch-bed" aria-hidden="true"></span></h2>
                         <button type="button" class="btn btn-reset ms-auto" id="reset-all" title="清空所有數值">
-                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> 清空
+                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                            <span data-i18n="resetLabel">清空</span>
                         </button>
                     </div>
 
                     <div class="input-group mb-2">
-                        <span class="input-group-text">長 (cm)</span>
+                        <span class="input-group-text" data-i18n="lengthLabel">長 (cm)</span>
                         <input type="number" class="form-control" id="bed-length" placeholder="0" min="0" step="any" inputmode="decimal">
                     </div>
                     <div class="input-group">
-                        <span class="input-group-text">寬 (cm)</span>
+                        <span class="input-group-text" data-i18n="widthLabel">寬 (cm)</span>
                         <input type="number" class="form-control" id="bed-width" placeholder="0" min="0" step="any" inputmode="decimal">
                     </div>
 
                     <div class="readout">
-                        <span>苗床面積</span>
+                        <span data-i18n="bedAreaLabel">苗床面積</span>
                         <div class="readout-values">
                             <output id="bed-area" for="bed-length bed-width">0 cm²</output>
                             <small class="readout-sub" id="bed-area-sub"></small>
@@ -62,28 +74,29 @@
                 <section class="panel">
                     <div class="panel-head">
                         <span class="step-mark" aria-hidden="true">2</span>
-                        <h2 class="panel-title">鋪設材料 <span class="swatch swatch-tile" aria-hidden="true"></span></h2>
+                        <h2 class="panel-title"><span data-i18n="tilePanelTitle">鋪設材料</span> <span class="swatch swatch-tile" aria-hidden="true"></span></h2>
                     </div>
 
                     <div class="form-check form-switch mb-3">
                         <input class="form-check-input" type="checkbox" role="switch" id="auto-length-switch">
-                        <label class="form-check-label" for="auto-length-switch">自動算出鋪滿苗床所需的長度</label>
+                        <label class="form-check-label" for="auto-length-switch" data-i18n="autoSwitchLabel">自動算出鋪滿苗床所需的長度</label>
                     </div>
 
                     <div class="input-group mb-2">
-                        <span class="input-group-text">長 (cm)</span>
+                        <span class="input-group-text" data-i18n="lengthLabel">長 (cm)</span>
                         <input type="number" class="form-control" id="tile-length" placeholder="0" min="0" step="any" inputmode="decimal" aria-describedby="auto-length-hint">
                     </div>
                     <p class="auto-hint" id="auto-length-hint" hidden>
-                        <i class="bi bi-info-circle" aria-hidden="true"></i> 自動模式下，長度由「苗床面積 ÷ 材料寬度」算出
+                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        <span data-i18n="autoHint">自動模式下，長度由「苗床面積 ÷ 材料寬度」算出</span>
                     </p>
                     <div class="input-group">
-                        <span class="input-group-text">寬 (cm)</span>
+                        <span class="input-group-text" data-i18n="widthLabel">寬 (cm)</span>
                         <input type="number" class="form-control" id="tile-width" placeholder="0" min="0" step="any" inputmode="decimal">
                     </div>
 
                     <div class="readout is-tile">
-                        <span>材料面積</span>
+                        <span data-i18n="tileAreaLabel">材料面積</span>
                         <div class="readout-values">
                             <output id="tile-area" for="tile-length tile-width">0 cm²</output>
                             <small class="readout-sub" id="tile-area-sub"></small>
@@ -101,17 +114,18 @@
                     <div class="harvest-rotate" id="rotate-tip" hidden>
                         <span id="rotate-tip-text"></span>
                         <button type="button" class="btn btn-rotate" id="swap-tile-btn">
-                            <i class="bi bi-arrow-repeat" aria-hidden="true"></i> 轉向 90°
+                            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                            <span data-i18n="swapBtnLabel">轉向 90°</span>
                         </button>
                     </div>
 
                     <div class="harvest-meta" id="harvest-meta">
                         <div class="meta-item">
-                            <span class="meta-label">鋪滿至少需購</span>
+                            <span class="meta-label" data-i18n="coverLabel">鋪滿至少需購</span>
                             <output class="meta-value" id="cover-count">0 片</output>
                         </div>
                         <div class="meta-item">
-                            <span class="meta-label">面積理論比</span>
+                            <span class="meta-label" data-i18n="ratioLabel">面積理論比</span>
                             <output class="meta-value" id="ratio-count">0 片</output>
                         </div>
                     </div>
@@ -124,8 +138,8 @@
 
                 <div class="plot-bar">
                     <div class="legend">
-                        <span><i class="key-bed" aria-hidden="true"></i>苗床</span>
-                        <span><i class="key-tile" aria-hidden="true"></i>鋪設材料</span>
+                        <span><i class="key-bed" aria-hidden="true"></i><span data-i18n="legendBed">苗床</span></span>
+                        <span><i class="key-tile" aria-hidden="true"></i><span data-i18n="legendTile">鋪設材料</span></span>
                     </div>
                     <div class="zoom-group">
                         <span class="scale-readout" id="scale-readout">1 格 = 10 cm ・ 2.00 px/cm</span>
@@ -160,7 +174,7 @@
 
                     <div class="plot-empty">
                         <i class="bi bi-flower1" aria-hidden="true"></i>
-                        <p class="mb-0">輸入尺寸，苗床就會長在方格紙上</p>
+                        <p class="mb-0" data-i18n="plotEmptyText">輸入尺寸，苗床就會長在方格紙上</p>
                     </div>
                 </div>
 
@@ -183,13 +197,13 @@
                     </a>
                 </div>
                 <p class="footer-contact">
-                    <span>問題回報或建議：</span>
-                    <a href="mailto:jerry970246@gmail.com?subject=%E8%8B%97%E5%BA%8A%E9%9D%A2%E7%A9%8D%E8%A8%88%E7%AE%97%E5%99%A8%20%E5%9B%9E%E5%A0%B1%E8%88%87%E5%BB%BA%E8%AD%B0">
+                    <span data-i18n="footerContactLabel">問題回報或建議：</span>
+                    <a id="contact-mail-link" href="mailto:jerry970246@gmail.com?subject=%E8%8B%97%E5%BA%8A%E9%9D%A2%E7%A9%8D%E8%A8%88%E7%AE%97%E5%99%A8%20%E5%9B%9E%E5%A0%B1%E8%88%87%E5%BB%BA%E8%AD%B0">
                         <i class="bi bi-envelope" aria-hidden="true"></i>
                         jerry970246@gmail.com
                     </a>
                 </p>
-                <p class="footer-note">播種前先量一次，省下一趟園藝行。</p>
+                <p class="footer-note" data-i18n="footerNote">播種前先量一次，省下一趟園藝行。</p>
             </div>
         </footer>
 
